@@ -2,14 +2,24 @@ import { NextResponse } from "next/server";
 import { MongoClient } from "mongodb";
 import nodemailer from "nodemailer";
 
-let client: MongoClient;
-let clientPromise: Promise<MongoClient>;
+export const dynamic = "force-dynamic";
 
-if (!(globalThis as any)._mongoClientPromise) {
-  client = new MongoClient(process.env.MONGODB_URI || "");
-  (globalThis as any)._mongoClientPromise = client.connect();
+let clientPromise: Promise<MongoClient> | null = null;
+
+async function getMongoClient() {
+  if (clientPromise) return clientPromise;
+  
+  if (!process.env.MONGODB_URI) {
+    throw new Error("MONGODB_URI is not defined");
+  }
+
+  if (!(globalThis as any)._mongoClientPromise) {
+    const client = new MongoClient(process.env.MONGODB_URI);
+    (globalThis as any)._mongoClientPromise = client.connect();
+  }
+  clientPromise = (globalThis as any)._mongoClientPromise;
+  return clientPromise!;
 }
-clientPromise = (globalThis as any)._mongoClientPromise;
 
 export async function POST(request: Request) {
   try {
@@ -25,7 +35,7 @@ export async function POST(request: Request) {
 
     // 1. Save to MongoDB
     try {
-      const client = await clientPromise;
+      const client = await getMongoClient();
       const db = client.db("emi-calculator");
       const collection = db.collection("calculations");
 
