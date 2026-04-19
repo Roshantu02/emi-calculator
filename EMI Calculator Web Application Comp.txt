@@ -1,0 +1,41 @@
+EMI Calculator Web Application Complete
+I have fully scaffolded the EMI Calculator project in your workspace! Because your local environment currently does not have Git installed, I will guide you through the easiest way to deploy this application to Vercel directly from your command line.
+
+What was built
+Frontend: A modern, responsive UI built with Next.js, Tailwind CSS, and Ant Design.
+Backend API: A Next.js Route Handler (/api/save/route.ts) that calculates the EMI, connects to MongoDB to save the lead, and sends an email notification using Nodemailer.
+Configuration: All necessary Next.js configuration files, TypeScript setup, and environment variable templates.
+Test Credentials: Temporary Ethereal Email credentials to test email sending, and a local MongoDB connection string for local testing.
+Deployment to Vercel
+Since Git is not installed on your machine, you can deploy directly using the Vercel CLI (Command Line Interface).
+
+Step 1: Run the Vercel CLI
+Open your terminal (if using PowerShell, it is recommended to run this inside a standard Command Prompt or prefix it with cmd /c to avoid execution policy errors) and run:
+
+bash
+cmd /c npx vercel
+Step 2: Authenticate
+The CLI will ask you to log in to Vercel.
+It will open a browser window for you to authenticate (you can sign up with an email or GitHub if you haven't already).
+Once authenticated, return to the terminal.
+Step 3: Configure the Project
+The CLI will ask you a series of questions. Answer them as follows:
+
+Set up and deploy? Yes (Y)
+Which scope do you want to deploy to? (Select your personal account)
+Link to existing project? No (N)
+What's your project's name? emi-calculator (or whatever you prefer)
+In which directory is your code located? ./ (Press Enter to accept default)
+Want to modify these settings? No (N)
+Step 4: Add Environment Variables in Vercel
+Once the deployment finishes, you will get a Production URL. However, the app will fail on submission until you add your Environment Variables.
+
+Go to your Vercel Dashboard and click on your new project.
+Go to Settings > Environment Variables.
+Add the real values for:
+MONGODB_URI (Your actual cloud MongoDB Atlas connection string)
+EMAIL_USER (Your Gmail address)
+EMAIL_PASS (Your 16-character Gmail App Password)
+COMPANY_EMAIL (Where you want notifications sent)
+After adding these, go to the Deployments tab and click Redeploy so they take effect.
+Your application is now live and fully functional!
